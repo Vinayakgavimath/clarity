@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1440" />
+<title>Quick Setup — Clarity</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Inter', sans-serif;
+    background: #F9FAFB;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(67,56,202,0.06) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(67,56,202,0.04) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  /* Step indicator */
+  .steps {
+    position: absolute;
+    top: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .step-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #E5E7EB;
+  }
+
+  .step-dot.done {
+    background: #A5B4FC;
+    width: 8px;
+    border-radius: 50%;
+  }
+
+  .step-dot.active {
+    width: 24px;
+    border-radius: 4px;
+    background: #4338CA;
+  }
+
+  /* Card */
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 20px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06), 0 1px 4px rgba(0,0,0,0.04);
+    width: 520px;
+    padding: 52px 56px 48px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Logo small */
+  .logo-small {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 36px;
+  }
+
+  .logo-mark {
+    width: 32px;
+    height: 32px;
+    background: #111827;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo-mark span {
+    font-size: 14px;
+    font-weight: 700;
+    color: #FFFFFF;
+  }
+
+  .logo-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+  }
+
+  /* Header */
+  .step-badge {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #4338CA;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.4px;
+    margin-bottom: 8px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: #6B7280;
+    line-height: 1.6;
+    margin-bottom: 36px;
+  }
+
+  /* Form */
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 8px;
+  }
+
+  .required {
+    color: #4338CA;
+    margin-left: 2px;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    height: 44px;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    padding: 0 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    color: #111827;
+    background: #FFFFFF;
+    outline: none;
+    transition: border 0.15s, box-shadow 0.15s;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+
+  input[type="text"]::placeholder {
+    color: #9CA3AF;
+  }
+
+  input[type="text"]:focus {
+    border-color: #4338CA;
+    box-shadow: 0 0 0 3px rgba(67,56,202,0.10);
+  }
+
+  /* Name input — focused state shown */
+  input#name {
+    border-color: #4338CA;
+    box-shadow: 0 0 0 3px rgba(67,56,202,0.10);
+  }
+
+  .input-hint {
+    font-size: 11px;
+    color: #9CA3AF;
+    margin-top: 6px;
+  }
+
+  /* Avatar preview row */
+  .avatar-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #F9FAFB;
+    border: 1px solid #F3F4F6;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 20px;
+  }
+
+  .avatar {
+    width: 36px;
+    height: 36px;
+    background: #111827;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #FFFFFF;
+    flex-shrink: 0;
+  }
+
+  .avatar-info strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #111827;
+  }
+
+  .avatar-info span {
+    font-size: 11px;
+    color: #9CA3AF;
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: #F3F4F6;
+    margin: 28px 0;
+  }
+
+  /* Buttons */
+  .btn-row {
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn-ghost {
+    height: 44px;
+    padding: 0 20px;
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: #6B7280;
+    cursor: pointer;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+  }
+
+  .btn-primary {
+    flex: 1;
+    height: 44px;
+    background: #4338CA;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(67,56,202,0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+
+  .btn-primary:hover { background: #3730A3; }
+</style>
+</head>
+<body>
+
+  <div class="steps">
+    <div class="step-dot done"></div>
+    <div class="step-dot active"></div>
+    <div class="step-dot"></div>
+  </div>
+
+  <div class="card">
+
+    <div class="logo-small">
+      <div class="logo-mark"><span>C</span></div>
+      <div class="logo-name">Clarity</div>
+    </div>
+
+    <div class="step-badge">Step 2 of 3 — Quick Setup</div>
+    <h1>Tell us a bit about you</h1>
+    <p class="subtitle">Just two things. This personalizes your dashboard so it feels like yours.</p>
+
+    <!-- Avatar preview -->
+    <div class="avatar-row">
+      <div class="avatar">VG</div>
+      <div class="avatar-info">
+        <strong>Vinayak Gavimath</strong>
+        <span>Your dashboard will be personalized with this name</span>
+      </div>
+    </div>
+
+    <!-- Name field -->
+    <div class="form-group">
+      <label>Your name <span class="required">*</span></label>
+      <input type="text" id="name" value="Vinayak Gavimath" placeholder="Enter your full name" />
+    </div>
+
+    <!-- University field -->
+    <div class="form-group">
+      <label>University <span style="font-size:11px;font-weight:400;color:#9CA3AF;">(optional)</span></label>
+      <input type="text" id="university" placeholder="e.g. Manipal University Jaipur" />
+      <p class="input-hint">Helps personalize your academic context</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="btn-row">
+      <a href="onboarding-1.html" class="btn-ghost">← Back</a>
+      <a href="onboarding-3.html" class="btn-primary">
+        Continue →
+      </a>
+    </div>
+
+  </div>
+
+</body>
+</html>

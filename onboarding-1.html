@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1440" />
+<title>Welcome to Clarity</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Inter', sans-serif;
+    background: #F9FAFB;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  /* Subtle background pattern */
+  body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(67,56,202,0.06) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(67,56,202,0.04) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  /* Step indicator top */
+  .steps {
+    position: absolute;
+    top: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .step-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #E5E7EB;
+    transition: all 0.2s;
+  }
+
+  .step-dot.active {
+    width: 24px;
+    border-radius: 4px;
+    background: #4338CA;
+  }
+
+  /* Main card */
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 20px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06), 0 1px 4px rgba(0,0,0,0.04);
+    width: 520px;
+    padding: 56px 56px 52px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Logo mark */
+  .logo-mark {
+    width: 56px;
+    height: 56px;
+    background: #111827;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 32px;
+  }
+
+  .logo-mark span {
+    font-size: 24px;
+    font-weight: 700;
+    color: #FFFFFF;
+    letter-spacing: -0.5px;
+  }
+
+  /* Text content */
+  .welcome-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #4338CA;
+    background: #EEF2FF;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.6px;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    font-weight: 400;
+    color: #6B7280;
+    line-height: 1.65;
+    max-width: 360px;
+    margin-bottom: 40px;
+  }
+
+  /* Feature pills */
+  .features {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 40px;
+  }
+
+  .feature-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #F9FAFB;
+    border: 1px solid #E5E7EB;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #374151;
+  }
+
+  .feature-pill .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+
+  /* CTA button */
+  .btn-primary {
+    width: 100%;
+    height: 48px;
+    background: #4338CA;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(67,56,202,0.30);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: background 0.15s, transform 0.1s;
+  }
+
+  .btn-primary:hover {
+    background: #3730A3;
+    transform: translateY(-1px);
+  }
+
+  .btn-arrow {
+    font-size: 16px;
+    margin-top: 1px;
+  }
+
+  /* Footer note */
+  .footer-note {
+    margin-top: 24px;
+    font-size: 11px;
+    color: #9CA3AF;
+  }
+
+  /* Decorative floating cards */
+  .float-card {
+    position: absolute;
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .float-card-1 {
+    top: 200px;
+    left: 140px;
+    transform: rotate(-4deg);
+  }
+
+  .float-card-2 {
+    bottom: 240px;
+    left: 180px;
+    transform: rotate(3deg);
+  }
+
+  .float-card-3 {
+    top: 220px;
+    right: 150px;
+    transform: rotate(4deg);
+  }
+
+  .float-card-4 {
+    bottom: 220px;
+    right: 160px;
+    transform: rotate(-3deg);
+  }
+
+  .float-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+
+  .float-text strong {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #111827;
+  }
+
+  .float-text span {
+    font-size: 11px;
+    color: #9CA3AF;
+  }
+
+  .badge-green {
+    background: #ECFDF5;
+    border: 1px solid #D1FAE5;
+    border-radius: 20px;
+    padding: 2px 8px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #059669;
+  }
+
+  .badge-blue {
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    border-radius: 20px;
+    padding: 2px 8px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #3B82F6;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Step dots -->
+  <div class="steps">
+    <div class="step-dot active"></div>
+    <div class="step-dot"></div>
+    <div class="step-dot"></div>
+  </div>
+
+  <!-- Floating decorative cards -->
+  <div class="float-card float-card-1">
+    <div class="float-icon" style="background:#EEF2FF;">📋</div>
+    <div class="float-text">
+      <strong>Research Paper Draft</strong>
+      <span>Due Mar 01 · English Lit.</span>
+    </div>
+    <div class="badge-blue">In Progress</div>
+  </div>
+
+  <div class="float-card float-card-2">
+    <div class="float-icon" style="background:#ECFDF5;">✅</div>
+    <div class="float-text">
+      <strong>Attendance</strong>
+      <span>This semester</span>
+    </div>
+    <div style="font-size:15px;font-weight:700;color:#059669;">87%</div>
+  </div>
+
+  <div class="float-card float-card-3">
+    <div class="float-icon" style="background:#FFFBEB;">📈</div>
+    <div class="float-text">
+      <strong>Overall Progress</strong>
+      <span>Semester completion</span>
+    </div>
+    <div style="font-size:15px;font-weight:700;color:#4338CA;">62%</div>
+  </div>
+
+  <div class="float-card float-card-4">
+    <div class="float-icon" style="background:#F0FDF4;">🎯</div>
+    <div class="float-text">
+      <strong>Physics Report</strong>
+      <span>Completed today</span>
+    </div>
+    <div class="badge-green">Submitted</div>
+  </div>
+
+  <!-- Main card -->
+  <div class="card">
+    <div class="logo-mark"><span>C</span></div>
+
+    <div class="welcome-label">Welcome to Clarity</div>
+
+    <h1>Your academics,<br>all in one place.</h1>
+
+    <p class="subtitle">
+      Track assignments, monitor attendance, and visualize your progress — without switching between five different apps.
+    </p>
+
+    <div class="features">
+      <div class="feature-pill">
+        <div class="dot" style="background:#4338CA;"></div>
+        Assignment tracking
+      </div>
+      <div class="feature-pill">
+        <div class="dot" style="background:#059669;"></div>
+        Attendance calendar
+      </div>
+      <div class="feature-pill">
+        <div class="dot" style="background:#3B82F6;"></div>
+        Progress overview
+      </div>
+    </div>
+
+    <a href="onboarding-2.html" class="btn-primary">
+      Get Started <span class="btn-arrow">→</span>
+    </a>
+
+    <p class="footer-note">Takes less than a minute to set up</p>
+  </div>
+
+</body>
+</html>

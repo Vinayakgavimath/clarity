@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard — High Fidelity V1</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Inter', sans-serif;
+    background: #F9FAFB;
+    display: flex;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    width: 240px;
+    min-height: 100vh;
+    background: #ffffff;
+    border-right: 1px solid #E5E7EB;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 0;
+    flex-shrink: 0;
+  }
+
+  .logo-wrap {
+    padding: 0 24px 28px 24px;
+    border-bottom: 1px solid #F3F4F6;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-icon {
+    width: 32px;
+    height: 32px;
+    background: #111827;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo-icon span {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+
+  .logo-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.3px;
+  }
+
+  .nav-section {
+    padding: 20px 12px 0 12px;
+    flex: 1;
+  }
+
+  .nav-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    color: #9CA3AF;
+    text-transform: uppercase;
+    padding: 0 12px;
+    margin-bottom: 6px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #6B7280;
+    cursor: default;
+    margin-bottom: 2px;
+  }
+
+  .nav-item .icon {
+    width: 18px;
+    height: 18px;
+    opacity: 0.5;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-item.active {
+    background: #EEF2FF;
+    color: #3730A3;
+    font-weight: 600;
+  }
+
+  .nav-item.active .icon {
+    opacity: 1;
+  }
+
+  .sidebar-footer {
+    padding: 16px 12px 0 12px;
+    border-top: 1px solid #F3F4F6;
+    margin: 0 0;
+  }
+
+  .sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #F9FAFB;
+  }
+
+  .sidebar-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #111827;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+  }
+
+  .sidebar-user-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #111827;
+  }
+
+  .sidebar-user-role {
+    font-size: 11px;
+    color: #9CA3AF;
+  }
+
+  /* ── MAIN ── */
+  .main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    height: 72px;
+    background: #ffffff;
+    border-bottom: 1px solid #E5E7EB;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    flex-shrink: 0;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #9CA3AF;
+  }
+
+  .breadcrumb .current {
+    color: #111827;
+    font-weight: 600;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid #E5E7EB;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: #6B7280;
+    cursor: default;
+  }
+
+  .header-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #111827;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── CONTENT ── */
+  .content {
+    flex: 1;
+    padding: 40px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+  }
+
+  /* ── GREETING ── */
+  .greeting h1 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #111827;
+    letter-spacing: -0.4px;
+    line-height: 1.3;
+  }
+
+  .greeting p {
+    font-size: 14px;
+    color: #6B7280;
+    margin-top: 4px;
+    font-weight: 400;
+  }
+
+  /* ── CARDS ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    border: 1px solid #F3F4F6;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .card-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #6B7280;
+    letter-spacing: 0.1px;
+  }
+
+  .card-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #F9FAFB;
+    border: 1px solid #F3F4F6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    opacity: 0.85;
+  }
+
+  .card-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.8px;
+    line-height: 1;
+  }
+
+  .card-footer {
+    font-size: 11px;
+    color: #9CA3AF;
+    padding-top: 8px;
+    border-top: 1px solid #F9FAFB;
+  }
+
+  .card-footer .trend {
+    color: #6B7280;
+    font-weight: 500;
+  }
+
+  /* ── TABLE SECTION ── */
+  .table-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .table-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #111827;
+    letter-spacing: -0.2px;
+  }
+
+  .table-subtitle {
+    font-size: 12px;
+    color: #9CA3AF;
+    margin-top: 2px;
+  }
+
+  .btn-outline {
+    font-size: 12px;
+    font-weight: 500;
+    color: #374151;
+    border: 1px solid #E5E7EB;
+    background: #fff;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: default;
+  }
+
+  .table-box {
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #E5E7EB;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    overflow: hidden;
+    flex: 1;
+  }
+
+  .table-cols {
+    display: grid;
+    grid-template-columns: 2fr 1.4fr 1.4fr 1fr;
+    padding: 13px 20px;
+    background: #F9FAFB;
+    border-bottom: 1px solid #E5E7EB;
+    gap: 16px;
+  }
+
+  .col-head {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    color: #6B7280;
+    text-transform: uppercase;
+  }
+
+  .t-row {
+    display: grid;
+    grid-template-columns: 2fr 1.4fr 1.4fr 1fr;
+    padding: 16px 20px;
+    border-bottom: 1px solid #F3F4F6;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .t-row:last-child { border-bottom: none; }
+
+  .t-row:hover { background: #FAFAFA; }
+
+  .row-name {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #111827;
+  }
+
+  .row-subject {
+    font-size: 13px;
+    color: #6B7280;
+  }
+
+  .row-deadline {
+    font-size: 13px;
+    color: #6B7280;
+  }
+
+  /* Status badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.1px;
+  }
+
+  .badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .badge.not-started {
+    background: #F3F4F6;
+    color: #6B7280;
+  }
+  .badge.not-started::before { background: #9CA3AF; }
+
+  .badge.in-progress {
+    background: #EFF6FF;
+    color: #3B82F6;
+  }
+  .badge.in-progress::before { background: #3B82F6; }
+
+  .badge.submitted {
+    background: #F0FDF4;
+    color: #16A34A;
+  }
+  .badge.submitted::before { background: #16A34A; }
+
+  /* frame tag */
+  .frame-tag {
+    position: fixed;
+    bottom: 10px;
+    right: 16px;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #D1D5DB;
+    text-transform: uppercase;
+    font-family: 'Inter', monospace;
+  }
+</style>
+<script src="js/app.js"></script>
+
+<script>
+  // Show onboarding on first visit
+  if (!localStorage.getItem("clarity_onboarded")) {
+    window.location.href = "onboarding-1.html";
+  }
+</script>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="logo-wrap">
+    <div class="logo">
+      <div class="logo-icon"><span>C</span></div>
+      <div class="logo-name">Clarity</div>
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label" style="margin-top: 16px;">Menu</div>
+    <div class="nav-item active"><span class="icon">⊞</span> Dashboard</div>
+    <div class="nav-item"><span class="icon">✓</span> Assignments</div>
+    <div class="nav-item"><span class="icon">◷</span> Attendance</div>
+    <div class="nav-item"><span class="icon">↑</span> Progress</div>
+
+    <div class="nav-label" style="margin-top: 24px;">Account</div>
+    <div class="nav-item"><span class="icon">⚙</span> Settings</div>
+    <div class="nav-item"><span class="icon">?</span> Help</div>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="sidebar-avatar">VG</div>
+      <div>
+        <div class="sidebar-user-name">Vinayak G.</div>
+        <div class="sidebar-user-role">Student</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="breadcrumb">
+      <span>Home</span>
+      <span style="color:#D1D5DB">/</span>
+      <span class="current">Dashboard</span>
+    </div>
+    <div class="header-right">
+      <div class="icon-btn">🔔</div>
+      <div class="header-avatar">VG</div>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <!-- GREETING -->
+    <div class="greeting">
+      <h1>Good morning, Vinayak 👋</h1>
+      <p>Here's your academic overview</p>
+    </div>
+
+    <!-- OVERVIEW CARDS -->
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-top">
+          <div class="card-label">Total Assignments</div>
+          <div class="card-icon">📋</div>
+        </div>
+        <div class="card-value">24</div>
+        <div class="card-footer"><span class="trend">12 completed</span> · This semester</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-label">Upcoming Deadlines</div>
+          <div class="card-icon">⏰</div>
+        </div>
+        <div class="card-value">06</div>
+        <div class="card-footer"><span class="trend">2 due this week</span> · Next 7 days</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-label">Attendance</div>
+          <div class="card-icon">✅</div>
+        </div>
+        <div class="card-value">87%</div>
+        <div class="card-footer"><span class="trend">Above average</span> · Current rate</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-label">Progress</div>
+          <div class="card-icon">📈</div>
+        </div>
+        <div class="card-value">62%</div>
+        <div class="card-footer"><span class="trend">+8% this week</span> · Overall</div>
+      </div>
+    </div>
+
+    <!-- ASSIGNMENTS TABLE -->
+    <div class="table-section">
+      <div class="table-header">
+        <div>
+          <div class="table-title">Upcoming Assignments</div>
+          <div class="table-subtitle">Sorted by nearest deadline</div>
+        </div>
+        <button class="btn-outline">View all →</button>
+      </div>
+
+      <div class="table-box">
+        <div class="table-cols">
+          <div class="col-head">Assignment</div>
+          <div class="col-head">Subject</div>
+          <div class="col-head">Deadline</div>
+          <div class="col-head">Status</div>
+        </div>
+
+        <div class="t-row">
+          <div class="row-name">Research Paper Draft</div>
+          <div class="row-subject">English Literature</div>
+          <div class="row-deadline">Mar 01, 2026</div>
+          <div><span class="badge in-progress">In Progress</span></div>
+        </div>
+        <div class="t-row">
+          <div class="row-name">Calculus Problem Set 4</div>
+          <div class="row-subject">Mathematics</div>
+          <div class="row-deadline">Mar 03, 2026</div>
+          <div><span class="badge not-started">Not Started</span></div>
+        </div>
+        <div class="t-row">
+          <div class="row-name">Lab Report — Cell Biology</div>
+          <div class="row-subject">Biology</div>
+          <div class="row-deadline">Mar 05, 2026</div>
+          <div><span class="badge in-progress">In Progress</span></div>
+        </div>
+        <div class="t-row">
+          <div class="row-name">History Essay: WWI Causes</div>
+          <div class="row-subject">History</div>
+          <div class="row-deadline">Mar 07, 2026</div>
+          <div><span class="badge not-started">Not Started</span></div>
+        </div>
+        <div class="t-row">
+          <div class="row-name">Physics Simulation Report</div>
+          <div class="row-subject">Physics</div>
+          <div class="row-deadline">Mar 10, 2026</div>
+          <div><span class="badge submitted">Submitted</span></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div class="frame-tag">Dashboard — High Fidelity V2 · 1440 × 1024</div>
+
+
+<script>
+// Clarity — GitHub Pages Navigation
+function goTo(page) {
+  var pages = {
+    'dashboard': 'index.html',
+    'assignments': 'assignments.html',
+    'assignment-detail': 'assignment-detail.html',
+    'create-assignment': 'create-assignment.html',
+    'empty-state': 'empty-state.html',
+    'progress': 'progress.html',
+    'attendance': 'attendance.html',
+    'settings': 'settings.html'
+  };
+  if (pages[page]) window.location.href = pages[page];
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  // Wire sidebar nav items by their text content
+  var navLinks = document.querySelectorAll('nav a, .nav-item, [data-nav], .sidebar a');
+  navLinks.forEach(function(el) {
+    var text = el.textContent.trim().toLowerCase();
+    if (text.includes('dashboard'))  el.onclick = function(e){ e.preventDefault(); goTo('dashboard'); };
+    if (text.includes('assignment')) el.onclick = function(e){ e.preventDefault(); goTo('assignments'); };
+    if (text.includes('progress'))   el.onclick = function(e){ e.preventDefault(); goTo('progress'); };
+    if (text.includes('attendance')) el.onclick = function(e){ e.preventDefault(); goTo('attendance'); };
+    if (text.includes('setting'))    el.onclick = function(e){ e.preventDefault(); goTo('settings'); };
+  });
+
+  // Wire "View all" buttons → assignments
+  document.querySelectorAll('button, a').forEach(function(el) {
+    var text = el.textContent.trim().toLowerCase();
+    if (text.includes('view all'))         el.onclick = function(){ goTo('assignments'); };
+    if (text.includes('create assignment')) el.onclick = function(){ goTo('create-assignment'); };
+    if (text.includes('back to'))          el.onclick = function(){ goTo('assignments'); };
+    if (text.includes('mark as complete')) el.onclick = function(){ goTo('assignments'); };
+    if (text.includes('cancel'))           el.onclick = function(){ goTo('assignments'); };
+  });
+
+  // Wire table rows → assignment detail
+  document.querySelectorAll('tr[onclick], tbody tr').forEach(function(row) {
+    row.style.cursor = 'pointer';
+    row.onclick = function(){ goTo('assignment-detail'); };
+  });
+});
+</script>
+
+</body>
+</html>

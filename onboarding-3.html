@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1440" />
+<title>You're all set — Clarity</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Inter', sans-serif;
+    background: #F9FAFB;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(67,56,202,0.06) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(67,56,202,0.04) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  /* Step indicator */
+  .steps {
+    position: absolute;
+    top: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .step-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #A5B4FC;
+  }
+
+  .step-dot.active {
+    width: 24px;
+    border-radius: 4px;
+    background: #4338CA;
+  }
+
+  /* Main layout */
+  .wrapper {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Left — text card */
+  .text-card {
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 20px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06), 0 1px 4px rgba(0,0,0,0.04);
+    width: 420px;
+    padding: 52px 48px;
+  }
+
+  .success-icon {
+    width: 56px;
+    height: 56px;
+    background: #ECFDF5;
+    border: 1.5px solid #D1FAE5;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    margin-bottom: 28px;
+  }
+
+  .ready-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #059669;
+    background: #ECFDF5;
+    padding: 4px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.5px;
+    line-height: 1.25;
+    margin-bottom: 14px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: #6B7280;
+    line-height: 1.65;
+    margin-bottom: 36px;
+  }
+
+  /* What's waiting list */
+  .feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 36px;
+  }
+
+  .feature-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .feature-check {
+    width: 22px;
+    height: 22px;
+    background: #EEF2FF;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #4338CA;
+    flex-shrink: 0;
+  }
+
+  .feature-text {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #374151;
+  }
+
+  /* CTA */
+  .btn-primary {
+    width: 100%;
+    height: 48px;
+    background: #4338CA;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(67,56,202,0.30);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: background 0.15s, transform 0.1s;
+  }
+
+  .btn-primary:hover {
+    background: #3730A3;
+    transform: translateY(-1px);
+  }
+
+  /* Right — dashboard preview */
+  .preview-card {
+    width: 560px;
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04);
+  }
+
+  /* Mini browser chrome */
+  .preview-chrome {
+    background: #1F2937;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .chrome-dot { width: 9px; height: 9px; border-radius: 50%; }
+  .cd-r { background: #FF5F57; }
+  .cd-y { background: #FEBC2E; }
+  .cd-g { background: #28C840; }
+
+  .chrome-url {
+    margin-left: 10px;
+    height: 16px;
+    flex: 1;
+    max-width: 220px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    font-size: 9px;
+    color: rgba(255,255,255,0.3);
+    font-family: 'Inter', monospace;
+  }
+
+  /* Mini dashboard inside */
+  .mini-dashboard {
+    display: flex;
+    height: 460px;
+  }
+
+  .mini-sidebar {
+    width: 120px;
+    background: #FFFFFF;
+    border-right: 1px solid #E5E7EB;
+    padding: 16px 10px;
+    flex-shrink: 0;
+  }
+
+  .mini-logo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 20px;
+    padding: 0 4px;
+  }
+
+  .mini-logo-mark {
+    width: 18px;
+    height: 18px;
+    background: #111827;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mini-logo-mark span {
+    font-size: 9px;
+    font-weight: 700;
+    color: white;
+  }
+
+  .mini-logo-text {
+    font-size: 10px;
+    font-weight: 700;
+    color: #111827;
+  }
+
+  .mini-nav-label {
+    font-size: 7px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #9CA3AF;
+    padding: 0 6px;
+    margin-bottom: 4px;
+  }
+
+  .mini-nav-item {
+    padding: 5px 6px;
+    border-radius: 5px;
+    font-size: 9px;
+    font-weight: 500;
+    color: #6B7280;
+    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .mini-nav-item.active {
+    background: #EEF2FF;
+    color: #4338CA;
+    font-weight: 600;
+  }
+
+  .mini-main {
+    flex: 1;
+    background: #F9FAFB;
+    padding: 16px;
+    overflow: hidden;
+  }
+
+  .mini-greeting {
+    font-size: 11px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 2px;
+  }
+
+  .mini-sub {
+    font-size: 8px;
+    color: #9CA3AF;
+    margin-bottom: 12px;
+  }
+
+  .mini-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .mini-stat {
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 6px;
+    padding: 8px;
+  }
+
+  .mini-stat-label {
+    font-size: 6px;
+    color: #9CA3AF;
+    margin-bottom: 4px;
+  }
+
+  .mini-stat-value {
+    font-size: 12px;
+    font-weight: 700;
+    color: #111827;
+  }
+
+  .mini-table {
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .mini-table-header {
+    background: #F9FAFB;
+    padding: 6px 10px;
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid #E5E7EB;
+  }
+
+  .mini-th {
+    font-size: 6px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #9CA3AF;
+    flex: 1;
+  }
+
+  .mini-row {
+    padding: 7px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid #F3F4F6;
+  }
+
+  .mini-row:last-child { border-bottom: none; }
+
+  .mini-cell {
+    font-size: 8px;
+    color: #374151;
+    flex: 1;
+    font-weight: 500;
+  }
+
+  .mini-cell.muted {
+    color: #9CA3AF;
+    font-weight: 400;
+  }
+
+  .mini-badge {
+    padding: 1.5px 6px;
+    border-radius: 10px;
+    font-size: 7px;
+    font-weight: 600;
+  }
+
+  .b-blue  { background: #EFF6FF; color: #3B82F6; }
+  .b-gray  { background: #F3F4F6; color: #6B7280; }
+  .b-green { background: #F0FDF4; color: #16A34A; }
+</style>
+</head>
+<body>
+
+  <div class="steps">
+    <div class="step-dot"></div>
+    <div class="step-dot"></div>
+    <div class="step-dot active"></div>
+  </div>
+
+  <div class="wrapper">
+
+    <!-- Left text card -->
+    <div class="text-card">
+      <div class="success-icon">✅</div>
+      <div class="ready-label">You're all set</div>
+      <h1>Your dashboard<br>is ready, Vinayak.</h1>
+      <p class="subtitle">Everything is set up. Here's what's waiting for you inside Clarity.</p>
+
+      <div class="feature-list">
+        <div class="feature-item">
+          <div class="feature-check">✓</div>
+          <div class="feature-text">7 assignments loaded and ready to track</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-check">✓</div>
+          <div class="feature-text">Attendance calendar set up for this semester</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-check">✓</div>
+          <div class="feature-text">Progress tracking across 6 subjects</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-check">✓</div>
+          <div class="feature-text">Your profile saved — Dashboard, Settings ready</div>
+        </div>
+      </div>
+
+      <a href="index.html" class="btn-primary">
+        Go to Dashboard →
+      </a>
+    </div>
+
+    <!-- Right dashboard preview -->
+    <div class="preview-card">
+      <div class="preview-chrome">
+        <div class="chrome-dot cd-r"></div>
+        <div class="chrome-dot cd-y"></div>
+        <div class="chrome-dot cd-g"></div>
+        <div class="chrome-url">clarity.app/dashboard</div>
+      </div>
+
+      <div class="mini-dashboard">
+        <!-- Mini sidebar -->
+        <div class="mini-sidebar">
+          <div class="mini-logo">
+            <div class="mini-logo-mark"><span>C</span></div>
+            <div class="mini-logo-text">Clarity</div>
+          </div>
+          <div class="mini-nav-label">Menu</div>
+          <div class="mini-nav-item active">⊞ Dashboard</div>
+          <div class="mini-nav-item">✓ Assignments</div>
+          <div class="mini-nav-item">◷ Attendance</div>
+          <div class="mini-nav-item">↑ Progress</div>
+          <div style="margin-top:10px;">
+            <div class="mini-nav-label">Account</div>
+            <div class="mini-nav-item">⚙ Settings</div>
+          </div>
+        </div>
+
+        <!-- Mini main content -->
+        <div class="mini-main">
+          <div class="mini-greeting">Good morning, Vinayak 👋</div>
+          <div class="mini-sub">Here's your academic overview for today</div>
+
+          <div class="mini-cards">
+            <div class="mini-stat">
+              <div class="mini-stat-label">Assignments</div>
+              <div class="mini-stat-value">24</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Deadlines</div>
+              <div class="mini-stat-value">06</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Attendance</div>
+              <div class="mini-stat-value" style="color:#059669;">87%</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Progress</div>
+              <div class="mini-stat-value" style="color:#4338CA;">62%</div>
+            </div>
+          </div>
+
+          <div class="mini-table">
+            <div class="mini-table-header">
+              <div class="mini-th" style="flex:2;">Assignment</div>
+              <div class="mini-th" style="flex:1.5;">Subject</div>
+              <div class="mini-th" style="flex:1.5;">Deadline</div>
+              <div class="mini-th" style="flex:1;">Status</div>
+            </div>
+            <div class="mini-row">
+              <div class="mini-cell" style="flex:2;">Research Paper Draft</div>
+              <div class="mini-cell muted" style="flex:1.5;">English Lit.</div>
+              <div class="mini-cell muted" style="flex:1.5;">Mar 01, 2026</div>
+              <div style="flex:1;"><span class="mini-badge b-blue">In Progress</span></div>
+            </div>
+            <div class="mini-row">
+              <div class="mini-cell" style="flex:2;">Calculus Problem Set 4</div>
+              <div class="mini-cell muted" style="flex:1.5;">Mathematics</div>
+              <div class="mini-cell muted" style="flex:1.5;">Mar 03, 2026</div>
+              <div style="flex:1;"><span class="mini-badge b-gray">Not Started</span></div>
+            </div>
+            <div class="mini-row">
+              <div class="mini-cell" style="flex:2;">Lab Report — Cell Biology</div>
+              <div class="mini-cell muted" style="flex:1.5;">Biology</div>
+              <div class="mini-cell muted" style="flex:1.5;">Mar 05, 2026</div>
+              <div style="flex:1;"><span class="mini-badge b-blue">In Progress</span></div>
+            </div>
+            <div class="mini-row">
+              <div class="mini-cell" style="flex:2;">Physics Simulation Report</div>
+              <div class="mini-cell muted" style="flex:1.5;">Physics</div>
+              <div class="mini-cell muted" style="flex:1.5;">Mar 10, 2026</div>
+              <div style="flex:1;"><span class="mini-badge b-green">Submitted</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+
+<script>
+  // Mark onboarding as done when user lands here
+  document.addEventListener("DOMContentLoaded", function() {
+    localStorage.setItem("clarity_onboarded", "true");
+    var btn = document.querySelector(".btn-primary");
+    if (btn) {
+      btn.addEventListener("click", function() {
+        localStorage.setItem("clarity_onboarded", "true");
+      });
+    }
+  });
+</script>
+
+</body>
+</html>

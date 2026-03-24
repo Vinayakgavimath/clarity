@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Create Assignment — High Fidelity</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg:            #F9FAFB;
+    --white:         #FFFFFF;
+    --border:        #E5E7EB;
+    --border-light:  #F3F4F6;
+    --text-primary:  #111827;
+    --text-secondary:#6B7280;
+    --text-muted:    #9CA3AF;
+    --accent:        #4338CA;
+    --accent-bg:     #EEF2FF;
+    --accent-hover:  #3730A3;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    display: flex;
+  }
+
+  /* ─────────────────────────────────────
+     SIDEBAR
+  ───────────────────────────────────── */
+  .sidebar {
+    width: 240px; min-height: 100vh;
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column;
+    flex-shrink: 0;
+  }
+
+  .sidebar-logo {
+    padding: 28px 24px 24px;
+    border-bottom: 1px solid var(--border-light);
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .logo-mark {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--text-primary);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: #fff; flex-shrink: 0;
+  }
+
+  .logo-name { font-size: 15px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.3px; }
+
+  .nav-section { padding: 20px 12px; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+
+  .nav-group-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 1.2px;
+    color: var(--text-muted); text-transform: uppercase;
+    padding: 8px 12px 6px; margin-top: 8px;
+  }
+
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: 8px;
+    font-size: 13.5px; font-weight: 500;
+    color: var(--text-secondary); cursor: default;
+  }
+
+  .nav-item .icon { font-size: 15px; width: 18px; opacity: 0.55; }
+
+  .nav-item.active {
+    background: var(--accent-bg); color: var(--accent); font-weight: 600;
+  }
+  .nav-item.active .icon { opacity: 1; }
+
+  .sidebar-footer {
+    padding: 16px 12px; border-top: 1px solid var(--border-light);
+  }
+
+  .sidebar-user {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: 8px; background: var(--bg);
+  }
+
+  .s-avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--text-primary);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: #fff; flex-shrink: 0;
+  }
+
+  .s-name { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+  .s-role { font-size: 11px; color: var(--text-muted); }
+
+  /* ─────────────────────────────────────
+     MAIN
+  ───────────────────────────────────── */
+  .main { flex: 1; display: flex; flex-direction: column; min-height: 100vh; overflow: hidden; }
+
+  /* NAVBAR */
+  .navbar {
+    height: 72px; background: var(--white);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center;
+    justify-content: space-between;
+    padding: 0 40px; flex-shrink: 0;
+  }
+
+  .breadcrumb {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px; color: var(--text-muted);
+  }
+
+  .breadcrumb .sep { color: #D1D5DB; }
+  .breadcrumb .current { color: var(--text-primary); font-weight: 600; }
+
+  .navbar-right { display: flex; align-items: center; gap: 12px; }
+
+  .icon-btn {
+    width: 36px; height: 36px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; cursor: default;
+  }
+
+  .n-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--text-primary);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: #fff;
+  }
+
+  /* CONTENT */
+  .content {
+    flex: 1; padding: 32px 40px;
+    display: flex; flex-direction: column; gap: 28px;
+    overflow-y: auto;
+  }
+
+  /* PAGE HEADER */
+  .page-header h1 {
+    font-size: 24px; font-weight: 600;
+    color: var(--text-primary); letter-spacing: -0.4px;
+  }
+
+  .page-header p {
+    font-size: 14px; color: var(--text-secondary); margin-top: 6px;
+  }
+
+  /* ─────────────────────────────────────
+     FORM LAYOUT
+  ───────────────────────────────────── */
+  .form-layout {
+    display: flex; gap: 24px; align-items: flex-start;
+  }
+
+  /* MAIN FORM CARD */
+  .form-card {
+    width: 720px; flex-shrink: 0;
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    overflow: hidden;
+  }
+
+  .form-card-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .form-card-title { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+  .form-card-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  .form-body { padding: 24px; display: flex; flex-direction: column; gap: 20px; }
+
+  /* FORM FIELDS */
+  .field { display: flex; flex-direction: column; gap: 6px; }
+
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  label {
+    font-size: 13px; font-weight: 500; color: var(--text-primary);
+  }
+
+  label .required { color: #EF4444; margin-left: 2px; }
+
+  .input {
+    height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    padding: 0 14px;
+    font-size: 13.5px;
+    color: var(--text-muted);
+    font-family: 'Inter', sans-serif;
+    display: flex; align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+
+  .input.focused {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(67,56,202,0.08), 0 1px 2px rgba(0,0,0,0.04);
+    color: var(--text-primary);
+  }
+
+  .input-icon { font-size: 15px; color: var(--text-muted); }
+
+  .textarea {
+    height: 90px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    padding: 12px 14px;
+    font-size: 13.5px;
+    color: var(--text-muted);
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    align-items: flex-start;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    line-height: 1.5;
+  }
+
+  /* SELECT / DROPDOWN */
+  .select {
+    height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    padding: 0 14px;
+    font-size: 13.5px;
+    color: var(--text-muted);
+    font-family: 'Inter', sans-serif;
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    cursor: default;
+  }
+
+  .select-arrow { font-size: 12px; color: var(--text-muted); }
+
+  .priority-options {
+    display: flex; gap: 8px; margin-top: 4px;
+  }
+
+  /* unselected base */
+  .pri-pill {
+    padding: 6px 16px; border-radius: 999px;
+    font-size: 12px; font-weight: 500; cursor: default;
+    border: 1px solid var(--border);
+    color: var(--text-muted); background: var(--white);
+  }
+
+  /* selected states — filled bg, stronger border, stronger text */
+  .pri-pill.active-high {
+    background: #FEF2F2; color: #DC2626;
+    border: 1.5px solid #FCA5A5; font-weight: 600;
+  }
+
+  .pri-pill.active-medium {
+    background: #FFFBEB; color: #D97706;
+    border: 1.5px solid #FCD34D; font-weight: 600;
+  }
+
+  .pri-pill.active-low {
+    background: #F0FDF4; color: #16A34A;
+    border: 1.5px solid #86EFAC; font-weight: 600;
+  }
+
+  /* FIELD HINT */
+  .field-hint { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  /* FORM FOOTER */
+  .form-footer {
+    padding: 20px 24px;
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-cancel {
+    height: 44px; padding: 0 20px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--white);
+    font-size: 13px; font-weight: 400; color: var(--text-muted);
+    cursor: default; font-family: 'Inter', sans-serif;
+    display: flex; align-items: center; justify-content: center;
+    line-height: 1;
+  }
+
+  .btn-create {
+    height: 44px; padding: 0 28px; border-radius: 8px;
+    background: var(--accent); border: none;
+    font-size: 14px; font-weight: 600; color: #fff;
+    cursor: default; font-family: 'Inter', sans-serif;
+    box-shadow: 0 4px 14px rgba(67,56,202,0.35);
+    letter-spacing: -0.1px;
+    display: flex; align-items: center; justify-content: center;
+    line-height: 1;
+  }
+
+  /* ─────────────────────────────────────
+     RIGHT TIPS CARD
+  ───────────────────────────────────── */
+  .tips-card {
+    flex: 1;
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    overflow: hidden;
+  }
+
+  .tips-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .tips-title { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+
+  .tips-body { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+
+  .tip-item { display: flex; gap: 12px; align-items: flex-start; }
+
+  .tip-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); flex-shrink: 0; margin-top: 5px;
+  }
+
+  .tip-text { font-size: 12.5px; color: var(--text-secondary); line-height: 1.55; }
+
+  .tip-text strong { color: var(--text-primary); font-weight: 600; }
+
+  /* progress preview inside tips */
+  .mini-progress {
+    margin-top: 20px; padding-top: 20px;
+    border-top: 1px solid var(--border-light);
+  }
+
+  .mini-label {
+    font-size: 11px; font-weight: 500; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 10px;
+  }
+
+  .mini-stat {
+    display: flex; justify-content: space-between;
+    align-items: center; margin-bottom: 8px;
+  }
+
+  .mini-stat-label { font-size: 12px; color: var(--text-secondary); }
+  .mini-stat-val { font-size: 12px; font-weight: 600; color: var(--text-primary); }
+
+  .mini-bar-track {
+    height: 6px; border-radius: 999px;
+    background: var(--border-light); margin-bottom: 6px; overflow: hidden;
+  }
+
+  .mini-bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+
+  /* frame tag */
+  .frame-tag {
+    position: fixed; bottom: 10px; right: 16px;
+    font-size: 9px; letter-spacing: 1.5px;
+    color: #D1D5DB; text-transform: uppercase;
+  }
+</style>
+<script src="js/app.js"></script>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">C</div>
+    <div class="logo-name">Clarity</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-group-label">Menu</div>
+    <div class="nav-item"><span class="icon">⊞</span> Dashboard</div>
+    <div class="nav-item active"><span class="icon">✓</span> Assignments</div>
+    <div class="nav-item"><span class="icon">◷</span> Attendance</div>
+    <div class="nav-item"><span class="icon">↑</span> Progress</div>
+    <div class="nav-group-label">Account</div>
+    <div class="nav-item"><span class="icon">⚙</span> Settings</div>
+    <div class="nav-item"><span class="icon">?</span> Help</div>
+  </div>
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="s-avatar">VG</div>
+      <div>
+        <div class="s-name">Vinayak G.</div>
+        <div class="s-role">Student</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="breadcrumb">
+      <span>Home</span><span class="sep"> / </span>
+      <span>Assignments</span><span class="sep"> / </span>
+      <span class="current">Create Assignment</span>
+    </div>
+    <div class="navbar-right">
+      <div class="icon-btn">🔔</div>
+      <div class="n-avatar">VG</div>
+    </div>
+  </nav>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <h1>Create Assignment</h1>
+      <p>Add a new assignment and track its progress</p>
+    </div>
+
+    <!-- FORM LAYOUT -->
+    <div class="form-layout">
+
+      <!-- MAIN FORM CARD -->
+      <div class="form-card">
+        <div class="form-card-header">
+          <div class="form-card-title">Assignment Details</div>
+          <div class="form-card-sub">All fields marked with * are required</div>
+        </div>
+
+        <div class="form-body">
+
+          <!-- Assignment Name -->
+          <div class="field">
+            <label>Assignment Name <span class="required">*</span></label>
+            <div class="input focused">
+              <span style="color: var(--text-primary);">Research Paper Draft</span>
+            </div>
+          </div>
+
+          <!-- Subject + Deadline row -->
+          <div class="field-row">
+            <div class="field">
+              <label>Subject <span class="required">*</span></label>
+              <div class="input">
+                <span>Select subject…</span>
+              </div>
+            </div>
+            <div class="field">
+              <label>Deadline <span class="required">*</span></label>
+              <div class="input">
+                <span>Select date…</span>
+                <span class="input-icon">📅</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="field">
+            <label>Description</label>
+            <div class="textarea">
+              <span>Enter assignment description, instructions, or notes…</span>
+            </div>
+            <div class="field-hint">Optional but recommended for tracking context.</div>
+          </div>
+
+          <!-- Priority + Assigned By row -->
+          <div class="field-row">
+            <div class="field">
+              <label>Priority <span class="required">*</span></label>
+              <div class="priority-options">
+                <div class="pri-pill active-high">↑ High</div>
+                <div class="pri-pill">Medium</div>
+                <div class="pri-pill">Low</div>
+              </div>
+            </div>
+            <div class="field">
+              <label>Assigned By</label>
+              <div class="input">
+                <span>Enter teacher / professor…</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- FORM FOOTER -->
+        <div class="form-footer">
+          <div class="btn-cancel">Cancel</div>
+          <div class="btn-create">Create Assignment →</div>
+        </div>
+      </div>
+
+      <!-- RIGHT TIPS CARD -->
+      <div class="tips-card">
+        <div class="tips-header">
+          <div class="tips-title">💡 Tips for better tracking</div>
+        </div>
+        <div class="tips-body">
+          <div class="tip-item">
+            <div class="tip-dot"></div>
+            <div class="tip-text"><strong>Be specific with names.</strong> "Math Assignment 3" is harder to find than "Calculus Problem Set — Integration".</div>
+          </div>
+          <div class="tip-item">
+            <div class="tip-dot"></div>
+            <div class="tip-text"><strong>Set the right priority.</strong> Mark High only for assignments due within 3 days or worth significant marks.</div>
+          </div>
+          <div class="tip-item">
+            <div class="tip-dot"></div>
+            <div class="tip-text"><strong>Add a description.</strong> Paste the brief so you always have context — even offline.</div>
+          </div>
+          <div class="tip-item">
+            <div class="tip-dot"></div>
+            <div class="tip-text"><strong>Set a realistic deadline.</strong> Use the actual submission date, not the day you plan to finish.</div>
+          </div>
+
+          <div class="mini-progress">
+            <div class="mini-label">Your semester at a glance</div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Completed</div>
+              <div class="mini-stat-val">12 / 24</div>
+            </div>
+            <div class="mini-bar-track">
+              <div class="mini-bar-fill" style="width:50%"></div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Upcoming deadlines</div>
+              <div class="mini-stat-val" style="color:#D97706;">6 this week</div>
+            </div>
+            <div class="mini-bar-track">
+              <div class="mini-bar-fill" style="width:25%; background:#D97706;"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<div class="frame-tag">Create Assignment — High Fidelity · 1440 × 1024</div>
+
+
+<script>
+// Clarity — GitHub Pages Navigation
+function goTo(page) {
+  var pages = {
+    'dashboard': 'index.html',
+    'assignments': 'assignments.html',
+    'assignment-detail': 'assignment-detail.html',
+    'create-assignment': 'create-assignment.html',
+    'empty-state': 'empty-state.html',
+    'progress': 'progress.html',
+    'attendance': 'attendance.html',
+    'settings': 'settings.html'
+  };
+  if (pages[page]) window.location.href = pages[page];
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  // Wire sidebar nav items by their text content
+  var navLinks = document.querySelectorAll('nav a, .nav-item, [data-nav], .sidebar a');
+  navLinks.forEach(function(el) {
+    var text = el.textContent.trim().toLowerCase();
+    if (text.includes('dashboard'))  el.onclick = function(e){ e.preventDefault(); goTo('dashboard'); };
+    if (text.includes('assignment')) el.onclick = function(e){ e.preventDefault(); goTo('assignments'); };
+    if (text.includes('progress'))   el.onclick = function(e){ e.preventDefault(); goTo('progress'); };
+    if (text.includes('attendance')) el.onclick = function(e){ e.preventDefault(); goTo('attendance'); };
+    if (text.includes('setting'))    el.onclick = function(e){ e.preventDefault(); goTo('settings'); };
+  });
+
+  // Wire "View all" buttons → assignments
+  document.querySelectorAll('button, a').forEach(function(el) {
+    var text = el.textContent.trim().toLowerCase();
+    if (text.includes('view all'))         el.onclick = function(){ goTo('assignments'); };
+    if (text.includes('create assignment')) el.onclick = function(){ goTo('create-assignment'); };
+    if (text.includes('back to'))          el.onclick = function(){ goTo('assignments'); };
+    if (text.includes('mark as complete')) el.onclick = function(){ goTo('assignments'); };
+    if (text.includes('cancel'))           el.onclick = function(){ goTo('assignments'); };
+  });
+
+  // Wire table rows → assignment detail
+  document.querySelectorAll('tr[onclick], tbody tr').forEach(function(row) {
+    row.style.cursor = 'pointer';
+    row.onclick = function(){ goTo('assignment-detail'); };
+  });
+});
+</script>
+
+</body>
+</html>

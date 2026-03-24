@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Assignments — High Fidelity</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg:        #F9FAFB;
+    --white:     #FFFFFF;
+    --border:    #E5E7EB;
+    --text-primary:   #111827;
+    --text-secondary: #6B7280;
+    --text-muted:     #9CA3AF;
+    --accent:    #4338CA;
+    --accent-bg: #EEF2FF;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    display: flex;
+  }
+
+  /* ─────────────────────────────────────
+     SIDEBAR
+  ───────────────────────────────────── */
+  .sidebar {
+    width: 240px;
+    min-height: 100vh;
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+  }
+
+  .sidebar-logo {
+    padding: 28px 24px 24px;
+    border-bottom: 1px solid #F3F4F6;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-mark {
+    width: 32px; height: 32px;
+    background: var(--text-primary);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: #fff;
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
+  }
+
+  .logo-name {
+    font-size: 15px; font-weight: 700;
+    color: var(--text-primary); letter-spacing: -0.3px;
+  }
+
+  .nav-section {
+    padding: 20px 12px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .nav-group-label {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 1.2px; color: var(--text-muted);
+    text-transform: uppercase;
+    padding: 8px 12px 6px;
+    margin-top: 8px;
+  }
+
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: 8px;
+    font-size: 13.5px; font-weight: 500;
+    color: var(--text-secondary); cursor: default;
+  }
+
+  .nav-item .nav-icon {
+    font-size: 15px; width: 18px;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0.6;
+  }
+
+  .nav-item.active {
+    background: var(--accent-bg);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .nav-item.active .nav-icon { opacity: 1; }
+
+  .sidebar-footer {
+    padding: 16px 12px;
+    border-top: 1px solid #F3F4F6;
+  }
+
+  .sidebar-user {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: 8px;
+    background: var(--bg);
+  }
+
+  .sidebar-avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--text-primary);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: #fff;
+    letter-spacing: 0.5px; flex-shrink: 0;
+  }
+
+  .sidebar-user-name { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+  .sidebar-user-role { font-size: 11px; color: var(--text-muted); }
+
+  /* ─────────────────────────────────────
+     MAIN
+  ───────────────────────────────────── */
+  .main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  /* ─────────────────────────────────────
+     TOP NAVBAR
+  ───────────────────────────────────── */
+  .navbar {
+    height: 72px;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    flex-shrink: 0;
+  }
+
+  .breadcrumb {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px; color: var(--text-muted);
+  }
+
+  .breadcrumb .active { color: var(--text-primary); font-weight: 600; }
+
+  .navbar-right {
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .icon-btn {
+    width: 36px; height: 36px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; cursor: default; color: var(--text-secondary);
+  }
+
+  .nav-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--text-primary);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: #fff; letter-spacing: 0.5px;
+  }
+
+  /* ─────────────────────────────────────
+     CONTENT
+  ───────────────────────────────────── */
+  .content {
+    flex: 1; padding: 32px 40px;
+    display: flex; flex-direction: column; gap: 24px;
+    overflow: hidden;
+  }
+
+  /* PAGE HEADER */
+  .page-header h1 {
+    font-size: 24px; font-weight: 600;
+    color: var(--text-primary); letter-spacing: -0.4px;
+    line-height: 1.3;
+  }
+
+  .page-header p {
+    font-size: 14px; color: var(--text-secondary);
+    margin-top: 8px;
+  }
+
+  /* FILTER + SEARCH ROW */
+  .toolbar {
+    display: flex; align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0;
+  }
+
+  .filter-tabs {
+    display: flex; gap: 0;
+  }
+
+  .tab {
+    padding: 12px 24px 14px;
+    font-size: 13.5px; font-weight: 500;
+    color: var(--text-secondary); cursor: default;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    letter-spacing: -0.1px;
+  }
+
+  .tab.active {
+    color: var(--accent);
+    border-bottom: 2px solid var(--accent);
+    font-weight: 600;
+  }
+
+  .toolbar-right {
+    display: flex; align-items: center; gap: 12px;
+    padding-bottom: 12px;
+  }
+
+  .search-input {
+    width: 240px; height: 40px;
+    border: 1px solid var(--border); border-radius: 8px;
+    background: #FFFFFF;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    display: flex; align-items: center; gap: 8px;
+    padding: 0 14px;
+    font-size: 13px; color: var(--text-muted);
+  }
+
+  .sort-btn {
+    height: 40px; padding: 0 16px;
+    border: 1px solid var(--border); border-radius: 8px;
+    background: var(--white);
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--text-secondary);
+    font-weight: 500; cursor: default; white-space: nowrap;
+  }
+
+  /* TABLE CONTAINER */
+  .table-container {
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* TABLE HEADER */
+  .t-head {
+    display: grid;
+    grid-template-columns: 2.4fr 1.4fr 1.4fr 1.1fr 48px;
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--border);
+    background: #FAFAFA;
+    gap: 16px;
+  }
+
+  .th {
+    font-size: 12px; font-weight: 500;
+    color: #6B7280;
+    letter-spacing: 0.1px;
+  }
+
+  /* TABLE ROWS */
+  .t-row {
+    display: grid;
+    grid-template-columns: 2.4fr 1.4fr 1.4fr 1.1fr 48px;
+    padding: 0 24px;
+    height: 64px;
+    border-bottom: 1px solid #F3F4F6;
+    gap: 16px;
+    align-items: center;
+    cursor: default;
+    transition: background 0.1s;
+  }
+
+  .t-row:last-of-type { border-bottom: none; }
+
+  .t-row:hover {
+    background: #F9FAFB;
+  }
+
+  .t-row:hover .row-arrow { color: var(--text-primary); }
+
+  .row-name {
+    font-size: 14px; font-weight: 500; color: var(--text-primary);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  .row-subject { font-size: 13px; color: var(--text-secondary); }
+  .row-deadline { font-size: 13px; color: var(--text-secondary); }
+
+  /* STATUS BADGES */
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 12px; border-radius: 999px;
+    font-size: 12px; font-weight: 500; letter-spacing: 0.1px;
+    width: fit-content;
+  }
+
+  .badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%; flex-shrink: 0;
+  }
+
+  .badge.not-started {
+    background: #F3F4F6; color: #6B7280;
+  }
+  .badge.not-started::before { background: #9CA3AF; }
+
+  .badge.in-progress {
+    background: #EEF2FF; color: #4338CA;
+  }
+  .badge.in-progress::before { background: #4338CA; }
+
+  .badge.submitted {
+    background: #ECFDF5; color: #059669;
+  }
+  .badge.submitted::before { background: #059669; }
+
+  .row-arrow {
+    font-size: 16px; color: var(--text-muted);
+    text-align: right; line-height: 1;
+  }
+
+  /* PAGINATION */
+  .pagination-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 24px;
+    border-top: 1px solid var(--border);
+    background: #FAFAFA;
+  }
+
+  .page-info { font-size: 13px; color: var(--text-muted); }
+
+  .page-btns { display: flex; gap: 4px; }
+
+  .page-btn {
+    width: 32px; height: 32px; border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 500; color: var(--text-secondary);
+    cursor: default;
+  }
+
+  .page-btn.active {
+    background: var(--accent); border-color: var(--accent);
+    color: #fff; font-weight: 600;
+  }
+
+  .page-btn.arrow { color: var(--text-muted); font-size: 14px; }
+
+  /* frame label */
+  .frame-tag {
+    position: fixed; bottom: 10px; right: 16px;
+    font-size: 9px; letter-spacing: 1.5px;
+    color: #D1D5DB; text-transform: uppercase;
+    font-family: 'Inter', sans-serif;
+  }
+</style>
+<script src="js/app.js"></script>
+</head>
+<body>
+
+<!-- ── SIDEBAR ── -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">C</div>
+    <div class="logo-name">Clarity</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-group-label">Menu</div>
+    <div class="nav-item"><span class="nav-icon">⊞</span> Dashboard</div>
+    <div class="nav-item active"><span class="nav-icon">✓</span> Assignments</div>
+    <div class="nav-item"><span class="nav-icon">◷</span> Attendance</div>
+    <div class="nav-item"><span class="nav-icon">↑</span> Progress</div>
+
+    <div class="nav-group-label">Account</div>
+    <div class="nav-item"><span class="nav-icon">⚙</span> Settings</div>
+    <div class="nav-item"><span class="nav-icon">?</span> Help</div>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="sidebar-avatar">VG</div>
+      <div>
+        <div class="sidebar-user-name">Vinayak G.</div>
+        <div class="sidebar-user-role">Student</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ── MAIN ── -->
+<div class="main">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="breadcrumb">
+      <span>Home</span>
+      <span style="color:#D1D5DB">/</span>
+      <span class="active">Assignments</span>
+    </div>
+    <div class="navbar-right">
+      <div class="icon-btn">🔔</div>
+      <div class="nav-avatar">VG</div>
+    </div>
+  </nav>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <h1>Assignments</h1>
+      <p>Manage and track all your academic assignments</p>
+    </div>
+
+    <!-- TOOLBAR: TABS + SEARCH + SORT -->
+    <div class="toolbar">
+      <div class="filter-tabs">
+        <div class="tab active">All</div>
+        <div class="tab">Not Started</div>
+        <div class="tab">In Progress</div>
+        <div class="tab">Submitted</div>
+      </div>
+      <div class="toolbar-right">
+        <div class="search-input">
+          <span>🔍</span>
+          <span>Search assignments…</span>
+        </div>
+        <div class="sort-btn">
+          Sort by: Deadline <span style="color:#9CA3AF">▾</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABLE CONTAINER -->
+    <div class="table-container">
+
+      <!-- Column Headers -->
+      <div class="t-head">
+        <div class="th">Assignment</div>
+        <div class="th">Subject</div>
+        <div class="th">Deadline</div>
+        <div class="th">Status</div>
+        <div class="th"></div>
+      </div>
+
+      <div class="t-row">
+        <div class="row-name">Research Paper Draft</div>
+        <div class="row-subject">English Literature</div>
+        <div class="row-deadline">Mar 01, 2026</div>
+        <div><span class="badge in-progress">In Progress</span></div>
+        <div class="row-arrow">→</div>
+      </div>
+
+      <div class="t-row">
+        <div class="row-name">Calculus Problem Set 4</div>
+        <div class="row-subject">Mathematics</div>
+        <div class="row-deadline">Mar 03, 2026</div>
+        <div><span class="badge not-started">Not Started</span></div>
+        <div class="row-arrow">→</div>
+      </div>
+
+      <div class="t-row">
+        <div class="row-name">Lab Report — Cell Biology</div>
+        <div class="row-subject">Biology</div>
+        <div class="row-deadline">Mar 05, 2026</div>
+        <div><span class="badge in-progress">In Progress</span></div>
+        <div class="row-arrow">→</div>
+      </div>
+
+      <div class="t-row">
+        <div class="row-name">History Essay: WWI Causes</div>
+        <div class="row-subject">History</div>
+        <div class="row-deadline">Mar 07, 2026</div>
+        <div><span class="badge not-started">Not Started</span></div>
+        <div class="row-arrow">→</div>
+      </div>
+
+      <div class="t-row">
+        <div class="row-name">Physics Simulation Report</div>
+        <div class="row-subject">Physics</div>
+        <div class="row-deadline">Mar 10, 2026</div>
+        <div><span class="badge submitted">Submitted</span></div>
+        <div class="row-arrow">→</div>
+      </div>
+
+      <div class="t-row">
+        <div class="row-name">Chemical Reactions Summary</div>
+        <div class="row-subject">Chemistry</div>
+        <div class="row-deadline">Mar 12, 2026</div>
+        <div><span class="badge not-started">Not Started</span></div>
+        <div class="row-arrow">→</div>
+      </div>
+
+      <div class="t-row">
+        <div class="row-name">Algebra Mid-Term Review</div>
+        <div class="row-subject">Mathematics</div>
+        <div class="row-deadline">Mar 15, 2026</div>
+        <div><span class="badge submitted">Submitted</span></div>
+        <div class="row-arrow">→</div>
+      </div>
+
+      <!-- PAGINATION -->
+      <div class="pagination-row">
+        <div class="page-info">Showing 1–7 of 24 assignments</div>
+        <div class="page-btns">
+          <div class="page-btn arrow">‹</div>
+          <div class="page-btn active">1</div>
+          <div class="page-btn">2</div>
+          <div class="page-btn">3</div>
+          <div class="page-btn arrow">›</div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<div class="frame-tag">Assignments — High Fidelity · 1440 × 1024</div>
+
+
+<script>
+// Clarity — GitHub Pages Navigation
+function goTo(page) {
+  var pages = {
+    'dashboard': 'index.html',
+    'assignments': 'assignments.html',
+    'assignment-detail': 'assignment-detail.html',
+    'create-assignment': 'create-assignment.html',
+    'empty-state': 'empty-state.html',
+    'progress': 'progress.html',
+    'attendance': 'attendance.html',
+    'settings': 'settings.html'
+  };
+  if (pages[page]) window.location.href = pages[page];
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  // Wire sidebar nav items by their text content
+  var navLinks = document.querySelectorAll('nav a, .nav-item, [data-nav], .sidebar a');
+  navLinks.forEach(function(el) {
+    var text = el.textContent.trim().toLowerCase();
+    if (text.includes('dashboard'))  el.onclick = function(e){ e.preventDefault(); goTo('dashboard'); };
+    if (text.includes('assignment')) el.onclick = function(e){ e.preventDefault(); goTo('assignments'); };
+    if (text.includes('progress'))   el.onclick = function(e){ e.preventDefault(); goTo('progress'); };
+    if (text.includes('attendance')) el.onclick = function(e){ e.preventDefault(); goTo('attendance'); };
+    if (text.includes('setting'))    el.onclick = function(e){ e.preventDefault(); goTo('settings'); };
+  });
+
+  // Wire "View all" buttons → assignments
+  document.querySelectorAll('button, a').forEach(function(el) {
+    var text = el.textContent.trim().toLowerCase();
+    if (text.includes('view all'))         el.onclick = function(){ goTo('assignments'); };
+    if (text.includes('create assignment')) el.onclick = function(){ goTo('create-assignment'); };
+    if (text.includes('back to'))          el.onclick = function(){ goTo('assignments'); };
+    if (text.includes('mark as complete')) el.onclick = function(){ goTo('assignments'); };
+    if (text.includes('cancel'))           el.onclick = function(){ goTo('assignments'); };
+  });
+
+  // Wire table rows → assignment detail
+  document.querySelectorAll('tr[onclick], tbody tr').forEach(function(row) {
+    row.style.cursor = 'pointer';
+    row.onclick = function(){ goTo('assignment-detail'); };
+  });
+});
+</script>
+
+</body>
+</html>

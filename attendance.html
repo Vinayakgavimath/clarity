@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Attendance — High Fidelity</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg:            #F9FAFB;
+    --white:         #FFFFFF;
+    --border:        #E5E7EB;
+    --border-light:  #F3F4F6;
+    --text-primary:  #111827;
+    --text-secondary:#6B7280;
+    --text-muted:    #9CA3AF;
+    --accent:        #4338CA;
+    --accent-bg:     #EEF2FF;
+    --green:         #059669;
+    --green-bg:      #ECFDF5;
+    --green-light:   #D1FAE5;
+    --red:           #DC2626;
+    --red-bg:        #FEF2F2;
+    --red-light:     #FECACA;
+    --amber:         #D97706;
+    --amber-bg:      #FFFBEB;
+  }
+
+  body {
+    width: 1440px; min-height: 100vh;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    display: flex;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    width: 240px; min-height: 100vh;
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; flex-shrink: 0;
+  }
+
+  .sidebar-logo {
+    padding: 28px 24px 24px;
+    border-bottom: 1px solid var(--border-light);
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .logo-mark {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--text-primary);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: #fff; flex-shrink: 0;
+  }
+
+  .logo-name { font-size: 15px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.3px; }
+
+  .nav-section { padding: 20px 12px; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+
+  .nav-group-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 1.2px;
+    color: var(--text-muted); text-transform: uppercase;
+    padding: 8px 12px 6px; margin-top: 8px;
+  }
+
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: 8px;
+    font-size: 13.5px; font-weight: 500;
+    color: var(--text-secondary); cursor: default;
+  }
+
+  .nav-item .icon { font-size: 15px; width: 18px; opacity: 0.55; }
+  .nav-item.active { background: var(--accent-bg); color: var(--accent); font-weight: 600; }
+  .nav-item.active .icon { opacity: 1; }
+
+  .sidebar-footer { padding: 16px 12px; border-top: 1px solid var(--border-light); }
+
+  .sidebar-user {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: 8px; background: var(--bg);
+  }
+
+  .s-avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--text-primary);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: #fff; flex-shrink: 0;
+  }
+
+  .s-name { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+  .s-role { font-size: 11px; color: var(--text-muted); }
+
+  /* ── MAIN ── */
+  .main { flex: 1; display: flex; flex-direction: column; min-height: 100vh; overflow: hidden; }
+
+  /* NAVBAR */
+  .navbar {
+    height: 72px; background: var(--white);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center;
+    justify-content: space-between;
+    padding: 0 40px; flex-shrink: 0;
+  }
+
+  .breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-muted); }
+  .breadcrumb .sep { color: #D1D5DB; }
+  .breadcrumb .current { color: var(--text-primary); font-weight: 600; }
+
+  .navbar-right { display: flex; align-items: center; gap: 12px; }
+
+  .icon-btn {
+    width: 36px; height: 36px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; cursor: default;
+  }
+
+  .n-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--text-primary);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: #fff;
+  }
+
+  /* CONTENT */
+  .content {
+    flex: 1; padding: 32px 40px;
+    display: flex; flex-direction: column; gap: 20px;
+    overflow: hidden;
+  }
+
+  /* PAGE HEADER */
+  .page-header h1 { font-size: 24px; font-weight: 600; color: var(--text-primary); letter-spacing: -0.4px; }
+  .page-header p { font-size: 14px; color: var(--text-secondary); margin-top: 6px; }
+
+  /* ── STAT CARDS ── */
+  .cards-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+  .stat-card {
+    background: var(--white); border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    padding: 20px; display: flex; flex-direction: column; gap: 10px;
+  }
+
+  .stat-top { display: flex; align-items: center; justify-content: space-between; }
+  .stat-label { font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+
+  .stat-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: #F9FAFB; border: 1px solid var(--border-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; opacity: 0.85;
+  }
+
+  .stat-value { font-size: 28px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.8px; line-height: 1; }
+  .stat-footer { font-size: 11px; color: var(--text-muted); }
+  .stat-footer .hi { font-weight: 600; color: var(--text-secondary); }
+
+  .status-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 12px; border-radius: 999px;
+    font-size: 12px; font-weight: 500;
+    background: var(--green-bg); color: var(--green);
+    width: fit-content; margin-top: 2px;
+  }
+
+  .status-badge::before {
+    content: ''; width: 6px; height: 6px;
+    border-radius: 50%; background: var(--green);
+  }
+
+  /* ── MIDDLE ROW ── */
+  .middle-row { flex: 1; display: flex; gap: 20px; min-height: 0; }
+
+  /* CARD SHELL */
+  .card {
+    background: var(--white); border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+
+  .card-header {
+    padding: 16px 24px; border-bottom: 1px solid var(--border-light);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .card-title { font-size: 13.5px; font-weight: 600; color: var(--text-primary); }
+  .card-subtitle { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .card-nav { display: flex; align-items: center; gap: 12px; }
+
+  .month-nav-btn {
+    width: 28px; height: 28px; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; color: var(--text-secondary); cursor: default;
+  }
+
+  .month-name { font-size: 13px; font-weight: 600; color: var(--text-primary); min-width: 110px; text-align: center; }
+
+  /* ── CALENDAR ── */
+  .calendar-panel { flex: 1; }
+
+  .cal-body { padding: 20px 24px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+
+  /* Day of week headers */
+  .dow-row {
+    display: grid; grid-template-columns: repeat(7, 1fr);
+    gap: 6px; margin-bottom: 4px;
+  }
+
+  .dow {
+    text-align: center; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.5px; color: var(--text-muted);
+    padding: 4px 0;
+  }
+
+  /* Calendar grid */
+  .cal-grid {
+    display: grid; grid-template-columns: repeat(7, 1fr);
+    gap: 6px; flex: 1;
+  }
+
+  .cal-cell {
+    border-radius: 8px; border: 1px solid var(--border-light);
+    background: var(--white);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 4px; padding: 6px 4px;
+    min-height: 52px; cursor: default;
+  }
+
+  .cal-cell.empty { background: transparent; border-color: transparent; }
+
+  .cal-cell.weekend { background: #FAFAFA; }
+
+  .cal-cell.present { background: #F0FDF4; border-color: #D1FAE5; }
+  .cal-cell.absent  { background: #FFF5F5; border-color: #FED7D7; }
+
+  .cal-num {
+    font-size: 12px; font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .cal-cell.weekend .cal-num { color: var(--text-muted); }
+  .cal-cell.present .cal-num { color: var(--green); }
+  .cal-cell.absent  .cal-num { color: var(--red); }
+
+  .cal-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+  }
+
+  .cal-cell.present .cal-dot { background: var(--green); }
+  .cal-cell.absent  .cal-dot { background: var(--red); }
+  .cal-cell.weekend .cal-dot { background: var(--border); }
+
+  /* Legend */
+  .cal-legend {
+    display: flex; gap: 20px; align-items: center;
+    padding: 12px 0 0; border-top: 1px solid var(--border-light);
+    margin-top: 4px;
+  }
+
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .legend-label { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+
+  /* ── SUBJECT PANEL ── */
+  .subject-panel { width: 30%; min-width: 280px; flex-shrink: 0; }
+
+  .subj-body { padding: 16px 24px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
+
+  .subj-row { display: flex; flex-direction: column; gap: 6px; }
+
+  .subj-top { display: flex; align-items: center; justify-content: space-between; }
+
+  .subj-left { display: flex; align-items: center; gap: 8px; }
+  .subj-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .subj-name { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+
+  .subj-right { display: flex; align-items: center; gap: 10px; }
+  .subj-count { font-size: 11px; color: var(--text-muted); }
+  .subj-pct { font-size: 13px; font-weight: 700; min-width: 36px; text-align: right; }
+
+  .bar-track {
+    width: 100%; height: 6px; border-radius: 999px;
+    background: var(--border-light); overflow: hidden;
+  }
+
+  .bar-fill { height: 100%; border-radius: 999px; }
+
+  /* Subject status tags */
+  .subj-tag {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.4px;
+    padding: 2px 8px; border-radius: 999px; width: fit-content;
+  }
+
+  .subj-tag.safe       { background: var(--green-bg); color: var(--green); }
+  .subj-tag.excellent  { background: #EFF6FF; color: #2563EB; }
+  .subj-tag.borderline { background: var(--amber-bg); color: var(--amber); }
+  .subj-tag.at-risk    { background: var(--red-bg); color: var(--red); }
+
+  /* frame tag */
+  .frame-tag {
+    position: fixed; bottom: 10px; right: 16px;
+    font-size: 9px; letter-spacing: 1.5px;
+    color: #D1D5DB; text-transform: uppercase;
+  }
+</style>
+<script src="js/app.js"></script>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">C</div>
+    <div class="logo-name">Clarity</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-group-label">Menu</div>
+    <div class="nav-item"><span class="icon">⊞</span> Dashboard</div>
+    <div class="nav-item"><span class="icon">✓</span> Assignments</div>
+    <div class="nav-item active"><span class="icon">◷</span> Attendance</div>
+    <div class="nav-item"><span class="icon">↑</span> Progress</div>
+    <div class="nav-group-label">Account</div>
+    <div class="nav-item"><span class="icon">⚙</span> Settings</div>
+    <div class="nav-item"><span class="icon">?</span> Help</div>
+  </div>
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="s-avatar">VG</div>
+      <div>
+        <div class="s-name">Vinayak G.</div>
+        <div class="s-role">Student</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="breadcrumb">
+      <span>Home</span><span class="sep"> / </span>
+      <span class="current">Attendance</span>
+    </div>
+    <div class="navbar-right">
+      <div class="icon-btn">🔔</div>
+      <div class="n-avatar">VG</div>
+    </div>
+  </nav>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <h1>Attendance</h1>
+      <p>Track your class attendance and stay above minimum requirements</p>
+    </div>
+
+    <!-- STAT CARDS -->
+    <div class="cards-grid">
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-label">Attendance Rate</div>
+          <div class="stat-icon">📊</div>
+        </div>
+        <div class="stat-value">87%</div>
+        <div class="stat-footer">Overall attendance this semester</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-label">Classes Attended</div>
+          <div class="stat-icon">✅</div>
+        </div>
+        <div class="stat-value">45</div>
+        <div class="stat-footer"><span class="hi">+3</span> this week</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-label">Classes Missed</div>
+          <div class="stat-icon">📋</div>
+        </div>
+        <div class="stat-value">07</div>
+        <div class="stat-footer">Across all subjects</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-label">Safe Status</div>
+          <div class="stat-icon">🛡️</div>
+        </div>
+        <div class="stat-value" style="font-size:22px; padding-top:2px;">You're Safe</div>
+        <div><span class="status-badge">Above minimum</span></div>
+      </div>
+
+    </div>
+
+    <!-- MIDDLE ROW -->
+    <div class="middle-row">
+
+      <!-- CALENDAR CARD — 70% -->
+      <div class="card calendar-panel">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Attendance Calendar</div>
+            <div class="card-subtitle">View your daily attendance</div>
+          </div>
+          <div class="card-nav">
+            <div class="month-nav-btn">‹</div>
+            <div class="month-name">February 2026</div>
+            <div class="month-nav-btn">›</div>
+          </div>
+        </div>
+
+        <div class="cal-body">
+          <!-- Day headers -->
+          <div class="dow-row">
+            <div class="dow">Mon</div>
+            <div class="dow">Tue</div>
+            <div class="dow">Wed</div>
+            <div class="dow">Thu</div>
+            <div class="dow">Fri</div>
+            <div class="dow">Sat</div>
+            <div class="dow">Sun</div>
+          </div>
+
+          <!-- Grid -->
+          <div class="cal-grid">
+            <!-- Week 1 empties + Sun Feb 1 -->
+            <div class="cal-cell empty"></div>
+            <div class="cal-cell empty"></div>
+            <div class="cal-cell empty"></div>
+            <div class="cal-cell empty"></div>
+            <div class="cal-cell empty"></div>
+            <div class="cal-cell empty"></div>
+            <div class="cal-cell weekend"><div class="cal-num">1</div><div class="cal-dot"></div></div>
+
+            <!-- Week 2 -->
+            <div class="cal-cell present"><div class="cal-num">2</div><div class="cal-dot"></div></div>
+            <div class="cal-cell present"><div class="cal-num">3</div><div class="cal-dot"></div></div>
+            <div class="cal-cell absent"><div class="cal-num">4</div><div class="cal-dot"></div></div>
+            <div class="cal-cell present"><div class="cal-num">5</div><div class="cal-dot"></div></div>
+            <div class="cal-cell present"><div class="cal-num">6</div><div class="cal-dot"></div></div>
+            <div class="cal-cell weekend"><div class="cal-num">7</div><div class="cal-dot"></div></div>
+            <div class="cal-cell weekend"><div class="cal-num">8</div><div class="cal-dot"></div></div>
+
+            <!-- Week 3 -->
+            <div class="cal-cell present"><div class="cal-num">9</div><div class="cal-dot"></div></div>
+            <div class="cal-cell present"><div class="cal-num">10</div><div class="cal-dot"></div></div>
+            <div class="cal-cell present"><div class="cal-num">11</div><div class="cal-dot"></div></div>
+            <div class="cal-cell absent"><div class="cal-num">12</div><div class="cal-dot"></div></div>
+            <div class="cal-cell present"><div class="cal-num">13</div><div class="cal-dot"></div></div>
+            <div class="cal-cell weekend"><div class="cal-num">14</div><div class="cal-dot"></div></div>
+            <div class="cal-cell weekend"><div class="cal-num">15</div><div class="cal-dot"></div></div>
+
+            <!-- Week 4 -->
+            <div class="cal-cell present"><div class="cal-num">16</div><div class="cal-dot"></div></div>
+            <div class="cal-cell present"><div class="cal-num">17</div><div class="cal-dot"></div></div>
+            <div class="cal-cell present"><div class="cal-num">18</div><div class="cal-dot"></div></div>
+            <div class="cal-cell present"><div class="cal-num">19</div><div class="cal-dot"></div></div>
+            <div class="cal-cell absent"><div class="cal-num">20</div><div class="cal-dot"></div></div>
+            <div class="cal-cell weekend"><div class="cal-num">21</div><div class="cal-dot"></div></div>
+            <div class="cal-cell weekend"><div class="cal-num">22</div><div class="cal-dot"></div></div>
+
+            <!-- Week 5 -->
+            <div class="cal-cell present"><div class="cal-num">23</div><div class="cal-dot"></div></div>
+            <div class="cal-cell present"><div class="cal-num">24</div><div class="cal-dot"></div></div>
+            <div class="cal-cell present"><div class="cal-num">25</div><div class="cal-dot"></div></div>
+            <div class="cal-cell present"><div class="cal-num">26</div><div class="cal-dot"></div></div>
+            <div class="cal-cell present"><div class="cal-num">27</div><div class="cal-dot"></div></div>
+            <div class="cal-cell weekend"><div class="cal-num">28</div><div class="cal-dot"></div></div>
+            <div class="cal-cell empty"></div>
+          </div>
+
+          <!-- Legend -->
+          <div class="cal-legend">
+            <div class="legend-item">
+              <div class="legend-dot" style="background: var(--green);"></div>
+              <div class="legend-label">Present</div>
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot" style="background: var(--red);"></div>
+              <div class="legend-label">Absent</div>
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot" style="background: var(--border);"></div>
+              <div class="legend-label">No Class</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBJECT ATTENDANCE — 30% -->
+      <div class="card subject-panel">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Attendance by Subject</div>
+            <div class="card-subtitle">Minimum required: 75%</div>
+          </div>
+        </div>
+        <div class="subj-body">
+
+          <div class="subj-row">
+            <div class="subj-top">
+              <div class="subj-left">
+                <div class="subj-dot" style="background:#4F46E5;"></div>
+                <div class="subj-name">English Literature</div>
+              </div>
+              <div class="subj-right">
+                <div class="subj-count">18/20</div>
+                <div class="subj-pct" style="color:var(--green);">90%</div>
+              </div>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:90%; background:#4F46E5;"></div></div>
+            <div class="subj-tag safe">Safe</div>
+          </div>
+
+          <div class="subj-row">
+            <div class="subj-top">
+              <div class="subj-left">
+                <div class="subj-dot" style="background:#3B82F6;"></div>
+                <div class="subj-name">Mathematics</div>
+              </div>
+              <div class="subj-right">
+                <div class="subj-count">12/16</div>
+                <div class="subj-pct" style="color:var(--amber);">75%</div>
+              </div>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:75%; background:#3B82F6;"></div></div>
+            <div class="subj-tag borderline">Borderline</div>
+          </div>
+
+          <div class="subj-row">
+            <div class="subj-top">
+              <div class="subj-left">
+                <div class="subj-dot" style="background:#10B981;"></div>
+                <div class="subj-name">Biology</div>
+              </div>
+              <div class="subj-right">
+                <div class="subj-count">17/20</div>
+                <div class="subj-pct" style="color:var(--green);">85%</div>
+              </div>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:85%; background:#10B981;"></div></div>
+            <div class="subj-tag safe">Safe</div>
+          </div>
+
+          <div class="subj-row">
+            <div class="subj-top">
+              <div class="subj-left">
+                <div class="subj-dot" style="background:#F59E0B;"></div>
+                <div class="subj-name">History</div>
+              </div>
+              <div class="subj-right">
+                <div class="subj-count">9/15</div>
+                <div class="subj-pct" style="color:var(--red);">60%</div>
+              </div>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:60%; background:#F59E0B;"></div></div>
+            <div class="subj-tag at-risk">At Risk</div>
+          </div>
+
+          <div class="subj-row">
+            <div class="subj-top">
+              <div class="subj-left">
+                <div class="subj-dot" style="background:#8B5CF6;"></div>
+                <div class="subj-name">Physics</div>
+              </div>
+              <div class="subj-right">
+                <div class="subj-count">19/20</div>
+                <div class="subj-pct" style="color:var(--green);">95%</div>
+              </div>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:95%; background:#8B5CF6;"></div></div>
+            <div class="subj-tag excellent">Excellent</div>
+          </div>
+
+          <div class="subj-row">
+            <div class="subj-top">
+              <div class="subj-left">
+                <div class="subj-dot" style="background:#F43F5E;"></div>
+                <div class="subj-name">Chemistry</div>
+              </div>
+              <div class="subj-right">
+                <div class="subj-count">14/18</div>
+                <div class="subj-pct" style="color:var(--green);">78%</div>
+              </div>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:78%; background:#F43F5E;"></div></div>
+            <div class="subj-tag safe">Safe</div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<div class="frame-tag">Attendance — High Fidelity · 1440 × 1024</div>
+
+
+<script>
+// Clarity — GitHub Pages Navigation
+function goTo(page) {
+  var pages = {
+    'dashboard': 'index.html',
+    'assignments': 'assignments.html',
+    'assignment-detail': 'assignment-detail.html',
+    'create-assignment': 'create-assignment.html',
+    'empty-state': 'empty-state.html',
+    'progress': 'progress.html',
+    'attendance': 'attendance.html',
+    'settings': 'settings.html'
+  };
+  if (pages[page]) window.location.href = pages[page];
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  // Wire sidebar nav items by their text content
+  var navLinks = document.querySelectorAll('nav a, .nav-item, [data-nav], .sidebar a');
+  navLinks.forEach(function(el) {
+    var text = el.textContent.trim().toLowerCase();
+    if (text.includes('dashboard'))  el.onclick = function(e){ e.preventDefault(); goTo('dashboard'); };
+    if (text.includes('assignment')) el.onclick = function(e){ e.preventDefault(); goTo('assignments'); };
+    if (text.includes('progress'))   el.onclick = function(e){ e.preventDefault(); goTo('progress'); };
+    if (text.includes('attendance')) el.onclick = function(e){ e.preventDefault(); goTo('attendance'); };
+    if (text.includes('setting'))    el.onclick = function(e){ e.preventDefault(); goTo('settings'); };
+  });
+
+  // Wire "View all" buttons → assignments
+  document.querySelectorAll('button, a').forEach(function(el) {
+    var text = el.textContent.trim().toLowerCase();
+    if (text.includes('view all'))         el.onclick = function(){ goTo('assignments'); };
+    if (text.includes('create assignment')) el.onclick = function(){ goTo('create-assignment'); };
+    if (text.includes('back to'))          el.onclick = function(){ goTo('assignments'); };
+    if (text.includes('mark as complete')) el.onclick = function(){ goTo('assignments'); };
+    if (text.includes('cancel'))           el.onclick = function(){ goTo('assignments'); };
+  });
+
+  // Wire table rows → assignment detail
+  document.querySelectorAll('tr[onclick], tbody tr').forEach(function(row) {
+    row.style.cursor = 'pointer';
+    row.onclick = function(){ goTo('assignment-detail'); };
+  });
+});
+</script>
+
+</body>
+</html>
